@@ -32,21 +32,19 @@ farms = [
         "yield_tons": 36,
     },
 ]
-
-# Calculate productivity for each farm and store it.
 for farm in farms:
     farm["yield_per_acre"] = farm["yield_tons"] / farm["area_acres"]
 
-# Find the farm with the highest productivity.
+
 best_farm = max(farms, key=lambda item: item["yield_per_acre"])
 
-# Calculate average yield per acre across all farms.
+
 average_yield_per_acre = sum(farm["yield_per_acre"] for farm in farms) / len(farms)
 
-# Farms producing more than 50 tons.
+
 farms_over_50_tons = [farm for farm in farms if farm["yield_tons"] > 50]
 
-# Sort farms by productivity (descending)
+
 sorted_by_productivity = sorted(farms, key=lambda item: item["yield_per_acre"], reverse=True)
 
 print("Farm Productivity Analysis")
